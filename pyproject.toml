@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "mathlib"
+version = "0.1.0"
+description = "A utility library for math, string, data structure, validation, and file operations"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src/mathlib --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/mathlib"]
+
+[tool.coverage.report]
+show_missing = true
